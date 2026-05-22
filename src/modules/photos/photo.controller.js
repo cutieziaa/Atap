@@ -16,8 +16,9 @@ export const photoController = {
         );
       }
 
-      const body = await c.req.parseBody();
+      const body = await c.req.parseBody({ all: true });
       const rawFiles = body.photos;
+
 
       const files = Array.isArray(rawFiles)
         ? rawFiles
